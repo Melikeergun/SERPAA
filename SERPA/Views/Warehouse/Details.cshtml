@@ -1,0 +1,52 @@
+﻿@model SERPA.Models.Warehouse
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Depo Detayları";
+}
+<h2>@Model.Name Deposu</h2>
+
+<p>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Geri</a>
+    <a href="@Url.Action("CreateItem", "Warehouse", new { warehouseId = Model.Id })"
+       class="btn btn-success">Yeni Ürün Ekle</a>
+</p>
+
+<h4>Ürün Listesi</h4>
+
+@if (Model.Items != null && Model.Items.Any())
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Ürün Adı</th>
+                <th>Kategori</th>
+                <th>Miktar</th>
+                <th>Birim</th>
+                <th>Üretim Tarihi</th>
+                <th>Son Kullanma Tarihi</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Category</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.Unit</td>
+                    <td>@item.ProductionDate.ToShortDateString()</td>
+                    <td>@item.ExpirationDate.ToShortDateString()</td>
+                    <td>
+                        <a href="@Url.Action("EditItem","Warehouse", new { id = item.ItemId })" class="btn btn-sm btn-warning">Düzenle</a>
+                        <a href="@Url.Action("DeleteItem","Warehouse", new { id = item.ItemId })" class="btn btn-sm btn-danger">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Bu depoda henüz ürün yok.</p>
+}

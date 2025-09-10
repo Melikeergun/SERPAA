@@ -1,0 +1,44 @@
+﻿@model SERPA.Models.Invoice
+@{
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	ViewBag.Title = "Yeni Fatura";
+}
+
+<h2>Yeni Fatura</h2>
+
+@using (Html.BeginForm())
+{
+	<div>
+		@Html.LabelFor(m => m.CustomerName)
+		@Html.TextBoxFor(m => m.CustomerName)
+	</div>
+
+	<div>
+		@Html.LabelFor(m => m.InvoiceDate)
+		@Html.TextBoxFor(m => m.InvoiceDate, "{0:yyyy-MM-dd}", new { type = "date" })
+	</div>
+
+	<h3>Ürünler</h3>
+	<table class="table table-bordered">
+		<tr>
+			<th>Ürün</th>
+			<th>Stok</th>
+			<th>Miktar</th>
+			<th>Birim Fiyat</th>
+		</tr>
+		@for (int i = 0; i < ((List<SERPA.Models.WarehouseItem>)ViewBag.WarehouseItems).Count; i++)
+		{
+			var item = ((List<SERPA.Models.WarehouseItem>)ViewBag.WarehouseItems)[i];
+			<tr>
+				<td>@item.Name
+					<input type="hidden" name="selectedWarehouseItemIds" value="@item.ItemId" />
+				</td>
+				<td>@item.Quantity</td>
+				<td><input type="number" name="quantities" min="1" value="1" /></td>
+				<td>@item.UnitPrice.ToString("0.00")</td>
+			</tr>
+		}
+	</table>
+
+	<button type="submit">Faturayı Kaydet</button>
+}

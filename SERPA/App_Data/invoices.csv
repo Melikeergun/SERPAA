@@ -1,0 +1,5 @@
+CustomerName,InvoiceDate,Status,ProductName,Quantity,UnitPrice
+Ali Veli,2025-01-01,Paid,Kalem,10,5.5
+Mehmet Can,2025-01-05,Unpaid,Defter,5,12.0
+Ayşe Yılmaz,2025-01-10,Overdue,Silgi,20,1.5
+Ahmet Demir,2025-02-02,Overdue,Kalem,10,2

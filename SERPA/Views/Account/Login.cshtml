@@ -1,0 +1,29 @@
+﻿@model SERPA.Models.LoginViewModel
+@{
+	Layout = "~/Views/Shared/_Layout.cshtml";
+	ViewBag.Title = "Giriş Yap";
+}
+
+<div class="container my-5" style="max-width:500px;">
+    <h2 class="text-center mb-4">Giriş Yap</h2>
+
+    @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <div class="form-group mb-3">
+            @Html.LabelFor(m => m.Username, "Kullanıcı Adı")
+            @Html.TextBoxFor(m => m.Username, new { @class = "form-control", placeholder = "Kullanıcı adınız" })
+        </div>
+
+        <div class="form-group mb-3">
+            @Html.LabelFor(m => m.Password, "Şifre")
+            @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Şifreniz" })
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
+    }
+
+    <p class="text-center mt-3">
+        Hesabınız yok mu? <a href="/Account/Register">Kayıt Ol</a>
+    </p>
+</div>

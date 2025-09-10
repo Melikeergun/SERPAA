@@ -1,0 +1,42 @@
+﻿@model List<SERPA.Models.Invoice>
+@{
+	ViewBag.Title = "Invoice Listesi";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main class="container my-5">
+	<h1 class="mb-4">Fatura Takip Modülü</h1>
+
+	<table class="table table-bordered table-hover">
+		<thead class="thead-light">
+		<tr>
+			<th>ID</th>
+			<th>Müşteri Adı</th>
+			<th>Fatura Tarihi</th>
+			<th>Toplam Tutar</th>
+			<th>Durum</th>
+			<th>Ürünler</th>
+		</tr>
+		</thead>
+		<tbody>
+		@foreach (var invoice in Model)
+		{
+            <tr>
+                <td>@invoice.Id</td>
+                <td>@invoice.CustomerName</td>
+                <td>@invoice.InvoiceDate.ToShortDateString()</td>
+                <td>@invoice.Items.Sum(i => i.TotalPrice).ToString("C")</td>
+                <td>@invoice.Status</td>
+                <td>
+                    <ul>
+                        @foreach (var item in invoice.Items)
+                        {
+                            <li>@item.ProductName - @item.Quantity x @item.UnitPrice.ToString("C") = @item.TotalPrice.ToString("C")</li>
+                        }
+                    </ul>
+                </td>
+            </tr>
+		}
+		</tbody>
+	</table>
+</main>

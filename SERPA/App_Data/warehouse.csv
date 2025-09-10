@@ -1,0 +1,4 @@
+ProductName,Type,Quantity,Unit,ProductionDate,ExpirationDate,Supplier
+Kalem,Sarf Malzeme,100,Adet,2025-01-01,2026-01-01,Tedarikçi A
+Defter,Yarı Mamül,50,Adet,2025-02-01,2026-02-01,Tedarikçi B
+Silgi,Ürün,200,Adet,2025-01-15,2026-01-15,Tedarikçi C

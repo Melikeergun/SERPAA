@@ -1,0 +1,4 @@
+TaskName,Department,Category,AssignedTo,DueDate,Status
+Proje Planlama,IT,Planlama,Ali Veli,2025-09-10,Pending
+Fatura Kontrol,Finans,Kontrol,Mehmet Can,2025-09-12,Completed
+Depo Sayımı,Lojistik,Kontrol,Ayşe Yılmaz,2025-09-15,Pending

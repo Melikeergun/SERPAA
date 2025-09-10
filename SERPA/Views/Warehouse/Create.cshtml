@@ -1,0 +1,19 @@
+﻿@model SERPA.Models.Warehouse
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Yeni Depo";
+}
+<h2>Yeni Depo</h2>
+
+@using (Html.BeginForm("Create", "Warehouse", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Name, "Depo Adı")
+        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Vazgeç</a>
+}
